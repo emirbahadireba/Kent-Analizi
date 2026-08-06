@@ -2,11 +2,11 @@ import { useSimStore } from '../store/simulationStore';
 import { analyses } from '../data/mockData';
 
 const MENU_ITEMS = [
-  { id: 'mimari',   label: 'Katman Mimarisi',       icon: '🏗️',  group: 'sistem' },
-  { id: 'senaryo',  label: 'Senaryo 1 — 08:30',     icon: '⏰',  group: 'sistem' },
-  ...analyses.map(a => ({ id: a.id, label: a.title, icon: a.icon, group: 'analiz' })),
-  { id: 'aksiyon',  label: 'Aksiyon Planı',          icon: '⚡',  group: 'aksiyon' },
-  { id: 'ozet',     label: 'Özet Rapor',             icon: '📊',  group: 'aksiyon' },
+  { id: 'mimari',   label: 'Katman Mimarisi',       n: '01', group: 'sistem' },
+  { id: 'senaryo',  label: 'Senaryo 1 — 08:30',     n: '02', group: 'sistem' },
+  ...analyses.map((a, i) => ({ id: a.id, label: a.title, n: `0${i + 3}`, group: 'analiz' })),
+  { id: 'aksiyon',  label: 'Aksiyon Planı',          n: '11', group: 'karar' },
+  { id: 'ozet',     label: 'Özet Rapor',             n: '12', group: 'karar' },
 ];
 
 export default function Sidebar() {
@@ -15,29 +15,26 @@ export default function Sidebar() {
   const grouped = {
     sistem: MENU_ITEMS.filter(m => m.group === 'sistem'),
     analiz: MENU_ITEMS.filter(m => m.group === 'analiz'),
-    aksiyon: MENU_ITEMS.filter(m => m.group === 'aksiyon'),
+    karar:  MENU_ITEMS.filter(m => m.group === 'karar'),
   };
 
   function renderGroup(title: string, items: typeof MENU_ITEMS) {
     return (
-      <div style={{ marginBottom: 8 }}>
+      <div style={{ marginBottom: 4 }}>
         <div style={{
-          padding: '6px 16px',
-          fontSize: 9,
-          fontFamily: "'JetBrains Mono', monospace",
-          color: '#3d5a7a',
-          letterSpacing: '0.15em',
+          padding: '10px 20px 6px',
+          fontFamily: 'var(--font-body)',
+          fontSize: 9, fontWeight: 700,
+          letterSpacing: '0.14em',
           textTransform: 'uppercase',
-          borderBottom: '1px solid rgba(30,58,95,0.4)',
-          marginBottom: 2,
+          color: 'var(--c-text3)',
         }}>
           {title}
         </div>
         {items.map(item => {
           const isActive = selectedAnalysis === item.id;
-          const isAnaliz = item.group === 'analiz';
-          const analiz = isAnaliz ? analyses.find(a => a.id === item.id) : null;
-          const hasAlert = isSimulating && analiz && (phase !== 'idle' && phase !== 'rain');
+          const analiz = analyses.find(a => a.id === item.id);
+          const hasAlert = isSimulating && analiz && phase !== 'idle' && phase !== 'rain';
 
           return (
             <button
@@ -45,51 +42,46 @@ export default function Sidebar() {
               onClick={() => setSelectedAnalysis(item.id)}
               style={{
                 width: '100%',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 10,
-                padding: '9px 14px',
-                background: isActive
-                  ? 'linear-gradient(90deg, rgba(0,212,255,0.12), transparent)'
-                  : 'transparent',
+                display: 'flex', alignItems: 'center', gap: 10,
+                padding: '8px 20px',
+                background: isActive ? 'rgba(201,160,92,0.07)' : 'transparent',
                 border: 'none',
-                borderLeft: `2px solid ${isActive ? '#00d4ff' : 'transparent'}`,
-                borderRadius: '0 4px 4px 0',
+                borderLeft: `2px solid ${isActive ? 'var(--c-gold)' : 'transparent'}`,
                 cursor: 'pointer',
                 textAlign: 'left',
-                transition: 'all 0.18s ease',
-                marginBottom: 1,
+                transition: 'all 0.15s ease',
               }}
               onMouseEnter={e => {
-                if (!isActive) {
-                  (e.currentTarget as HTMLElement).style.background = 'rgba(0,212,255,0.05)';
-                }
+                if (!isActive) (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.03)';
               }}
               onMouseLeave={e => {
-                if (!isActive) {
-                  (e.currentTarget as HTMLElement).style.background = 'transparent';
-                }
+                if (!isActive) (e.currentTarget as HTMLElement).style.background = 'transparent';
               }}
             >
-              <span style={{ fontSize: 14, minWidth: 20, textAlign: 'center' }}>{item.icon}</span>
+              <span style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: 9,
+                color: isActive ? 'var(--c-gold)' : 'var(--c-text3)',
+                minWidth: 18, flexShrink: 0,
+              }}>
+                {item.n}
+              </span>
               <span style={{
                 flex: 1,
-                fontSize: 11.5,
-                fontFamily: "'Exo 2', sans-serif",
-                fontWeight: isActive ? 600 : 400,
-                color: isActive ? '#00d4ff' : '#6b8aad',
+                fontFamily: 'var(--font-body)',
+                fontSize: 12,
+                fontWeight: isActive ? 500 : 400,
+                color: isActive ? 'var(--c-white)' : 'var(--c-text2)',
                 lineHeight: 1.3,
               }}>
                 {item.label}
               </span>
               {hasAlert && (
                 <span style={{
-                  width: 7, height: 7,
-                  borderRadius: '50%',
-                  background: analiz?.alertLevel === 'critical' ? '#ff3b3b' : '#ffaa00',
-                  boxShadow: `0 0 6px ${analiz?.alertLevel === 'critical' ? '#ff3b3b' : '#ffaa00'}`,
-                  animation: 'pulse-anim 1s infinite',
+                  width: 6, height: 6, borderRadius: '50%',
+                  background: analiz?.alertLevel === 'critical' ? 'var(--c-danger)' : 'var(--c-warn)',
                   flexShrink: 0,
+                  animation: 'pulse-anim 1.2s infinite',
                 }} />
               )}
             </button>
@@ -101,37 +93,42 @@ export default function Sidebar() {
 
   return (
     <div style={{
-      width: 220,
-      minWidth: 220,
-      height: '100%',
-      background: 'linear-gradient(180deg, #0a0f1e 0%, #060b18 100%)',
-      borderRight: '1px solid #1e3a5f',
-      display: 'flex',
-      flexDirection: 'column',
+      width: 220, minWidth: 220, height: '100%',
+      background: '#0c1828',
+      borderRight: '1px solid rgba(255,255,255,0.07)',
+      display: 'flex', flexDirection: 'column',
       overflow: 'hidden',
     }}>
-      {/* Header */}
+      {/* Logo */}
       <div style={{
-        padding: '14px 16px',
-        borderBottom: '1px solid #1e3a5f',
-        background: 'rgba(0,212,255,0.03)',
+        padding: '16px 20px',
+        borderBottom: '1px solid rgba(255,255,255,0.07)',
+        display: 'flex', alignItems: 'center', gap: 12,
+        flexShrink: 0,
       }}>
         <div style={{
-          fontFamily: "'Orbitron', monospace",
-          fontSize: 9,
-          fontWeight: 700,
-          color: '#00d4ff',
-          letterSpacing: '0.2em',
-          marginBottom: 4,
+          width: 36, height: 36, borderRadius: '50%',
+          border: '1.5px solid rgba(201,160,92,0.45)',
+          background: 'rgba(201,160,92,0.06)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          flexShrink: 0,
         }}>
-          KENT ZEKA MERKEZİ
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <circle cx="9" cy="9" r="6.5" stroke="#c9a05c" strokeWidth="1" opacity="0.7"/>
+            <circle cx="9" cy="9" r="3" stroke="#c9a05c" strokeWidth="0.8"/>
+            <circle cx="9" cy="9" r="1.4" fill="#c9a05c"/>
+          </svg>
         </div>
-        <div style={{
-          fontFamily: "'JetBrains Mono', monospace",
-          fontSize: 9,
-          color: '#3d5a7a',
-        }}>
-          SENARYO 1 · 08:30 SABAH
+        <div>
+          <div style={{
+            fontFamily: 'var(--font-body)',
+            fontSize: 9, fontWeight: 700,
+            color: 'var(--c-white)',
+            letterSpacing: '0.06em',
+            lineHeight: 1.4,
+          }}>
+            BURSA BÜYÜKŞEHİR<br/>BELEDİYESİ
+          </div>
         </div>
       </div>
 
@@ -139,38 +136,35 @@ export default function Sidebar() {
       <div style={{ flex: 1, overflowY: 'auto', paddingTop: 8, paddingBottom: 8 }}>
         {renderGroup('Sistem', grouped.sistem)}
         {renderGroup('Analizler', grouped.analiz)}
-        {renderGroup('Karar', grouped.aksiyon)}
+        {renderGroup('Karar', grouped.karar)}
       </div>
 
       {/* Status footer */}
       <div style={{
-        padding: '10px 14px',
-        borderTop: '1px solid #1e3a5f',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 6,
+        padding: '12px 20px',
+        borderTop: '1px solid rgba(255,255,255,0.07)',
+        flexShrink: 0,
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 4 }}>
           <span style={{
-            width: 7, height: 7, borderRadius: '50%',
-            background: isSimulating ? '#ff3b3b' : '#00ff88',
-            boxShadow: isSimulating ? '0 0 8px #ff3b3b' : '0 0 6px #00ff88',
-            animation: isSimulating ? 'pulse-anim 0.8s infinite' : 'none',
+            width: 6, height: 6, borderRadius: '50%',
+            background: isSimulating ? 'var(--c-danger)' : 'var(--c-success)',
+            animation: isSimulating ? 'pulse-anim 0.9s infinite' : 'none',
           }} />
           <span style={{
-            fontFamily: "'JetBrains Mono', monospace",
-            fontSize: 9,
-            color: isSimulating ? '#ff3b3b' : '#00ff88',
-            letterSpacing: '0.1em',
+            fontFamily: 'var(--font-body)',
+            fontSize: 10, fontWeight: 500,
+            color: isSimulating ? 'var(--c-danger)' : 'var(--c-success)',
+            letterSpacing: '0.08em',
           }}>
-            {isSimulating ? 'SİMÜLASYON AKTİF' : 'NORMAL OPERASYON'}
+            {isSimulating ? 'Simülasyon Aktif' : 'Normal Operasyon'}
           </span>
         </div>
         <div style={{
-          fontFamily: "'JetBrains Mono', monospace",
-          fontSize: 9, color: '#3d5a7a',
+          fontFamily: 'var(--font-mono)',
+          fontSize: 9, color: 'var(--c-text3)',
         }}>
-          BURSA / 2026-08-04 08:30
+          08:30 · 2026-08-04
         </div>
       </div>
     </div>

@@ -11,11 +11,11 @@ function Building({ x, z, h, w }: { x: number; z: number; h: number; w: number }
     <mesh position={[x, h / 2, z]} castShadow>
       <boxGeometry args={[w, h, w]} />
       <meshStandardMaterial
-        color="#0a1628"
-        emissive="#0a2040"
-        emissiveIntensity={0.3}
-        metalness={0.8}
-        roughness={0.4}
+        color="#0c1828"
+        emissive="#0d1e32"
+        emissiveIntensity={0.25}
+        metalness={0.6}
+        roughness={0.6}
       />
     </mesh>
   );
@@ -49,10 +49,10 @@ function RiskBeacon({ x, z, active, label }: { x: number; z: number; active: boo
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}>
         <circleGeometry args={[0.18, 16]} />
         <meshStandardMaterial
-          color={active ? '#ff3b3b' : '#1e3a5f'}
-          emissive={active ? '#ff0000' : '#0a1628'}
-          emissiveIntensity={active ? 1.2 : 0.2}
-          transparent opacity={active ? 0.9 : 0.5}
+          color={active ? '#e05252' : '#1e2d42'}
+          emissive={active ? '#c03030' : '#0c1828'}
+          emissiveIntensity={active ? 1.0 : 0.15}
+          transparent opacity={active ? 0.9 : 0.4}
         />
       </mesh>
 
@@ -61,10 +61,10 @@ function RiskBeacon({ x, z, active, label }: { x: number; z: number; active: boo
         <mesh ref={ringRef} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, 0]}>
           <ringGeometry args={[0.15, 0.22, 16]} />
           <meshStandardMaterial
-            color="#ff3b3b"
-            emissive="#ff0000"
-            emissiveIntensity={1}
-            transparent opacity={0.8}
+            color="#e05252"
+            emissive="#c03030"
+            emissiveIntensity={0.9}
+            transparent opacity={0.75}
           />
         </mesh>
       )}
@@ -160,11 +160,11 @@ function CityScene() {
       {/* Ground plane */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]}>
         <planeGeometry args={[12, 12]} />
-        <meshStandardMaterial color="#030a18" />
+        <meshStandardMaterial color="#08111f" />
       </mesh>
 
       {/* Grid overlay */}
-      <gridHelper args={[12, 24, '#0d2040', '#0a1830']} position={[0, 0.005, 0]} />
+      <gridHelper args={[12, 24, '#1a2a3a', '#0e1c2e']} position={[0, 0.005, 0]} />
 
       <Roads />
 
@@ -205,25 +205,25 @@ export default function CityMap3D() {
       {/* Overlay info */}
       <div style={{
         position: 'absolute', top: 10, left: 10, zIndex: 10,
-        fontFamily: "'JetBrains Mono', monospace",
-        fontSize: 10, color: '#3d5a7a',
+        fontFamily: 'var(--font-mono)',
+        fontSize: 10, color: 'var(--c-text3)',
         display: 'flex', flexDirection: 'column', gap: 3,
         pointerEvents: 'none',
       }}>
-        <span>BURSA 3D HARİTASI</span>
-        <span>RİSK NOKTASI: {activePoints.length}/23</span>
-        <span>{isSimulating ? '⚠️ SİMÜLASYON MOD' : '● NORMAL DURUM'}</span>
+        <span>Bursa 3D Haritası</span>
+        <span>Risk noktası: {activePoints.length}/23</span>
+        <span>{isSimulating ? '⚠ Simülasyon' : '● Normal'}</span>
       </div>
 
       {/* 3D compass rose */}
       <div style={{
         position: 'absolute', bottom: 12, right: 12, zIndex: 10,
-        fontFamily: "'JetBrains Mono', monospace",
-        fontSize: 9, color: '#3d5a7a',
+        fontFamily: 'var(--font-mono)',
+        fontSize: 9, color: 'var(--c-text3)',
         display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1,
         pointerEvents: 'none',
       }}>
-        <span style={{ color: '#00d4ff' }}>K</span>
+        <span style={{ color: 'var(--c-gold)' }}>K</span>
         <span>↑</span>
         <span>3D · Sürükle</span>
       </div>
@@ -234,11 +234,11 @@ export default function CityMap3D() {
         style={{ background: 'transparent' }}
         gl={{ antialias: true, alpha: true }}
       >
-        <ambientLight intensity={0.2} />
-        <pointLight position={[0, 8, 0]} intensity={0.5} color="#0080ff" />
-        <pointLight position={[-4, 4, -4]} intensity={0.3} color="#00d4ff" />
+        <ambientLight intensity={0.3} />
+        <pointLight position={[0, 8, 0]} intensity={0.5} color="#c9a05c" />
+        <pointLight position={[-4, 4, -4]} intensity={0.25} color="#4a8fc4" />
         {isSimulating && activePoints.length > 0 && (
-          <pointLight position={[0, 3, 0]} intensity={1.5} color="#ff3b3b" distance={8} />
+          <pointLight position={[0, 3, 0]} intensity={1.2} color="#e05252" distance={8} />
         )}
 
         <CityScene />

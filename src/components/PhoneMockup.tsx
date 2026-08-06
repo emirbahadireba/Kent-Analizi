@@ -2,137 +2,112 @@ import { useSimStore } from '../store/simulationStore';
 import { weatherNormal, weatherSim } from '../data/mockData';
 
 const typeConfig = {
-  alert: { bg: 'rgba(255,59,59,0.12)', border: '#ff3b3b', dot: '#ff3b3b', label: '⚠️ UYARI' },
-  push:  { bg: 'rgba(0,212,255,0.08)', border: '#00d4ff', dot: '#00d4ff', label: '🔔 BİLDİRİM' },
-  sms:   { bg: 'rgba(0,255,136,0.07)', border: '#00ff88', dot: '#00ff88', label: '💬 SMS' },
-  call:  { bg: 'rgba(255,170,0,0.08)', border: '#ffaa00', dot: '#ffaa00', label: '📞 ARAMA' },
+  alert: { bg: 'rgba(224,82,82,0.08)',  border: 'rgba(224,82,82,0.3)',   dot: '#e05252', label: 'Uyarı'     },
+  push:  { bg: 'rgba(74,143,196,0.08)', border: 'rgba(74,143,196,0.25)', dot: '#4a8fc4', label: 'Bildirim'  },
+  sms:   { bg: 'rgba(76,175,130,0.07)', border: 'rgba(76,175,130,0.22)', dot: '#4caf82', label: 'SMS'       },
+  call:  { bg: 'rgba(201,160,92,0.08)', border: 'rgba(201,160,92,0.28)', dot: '#c9a05c', label: 'Arama'     },
 };
 
 export default function PhoneMockup() {
   const { visibleNotifications, isSimulating, phase } = useSimStore();
-  const weather = isSimulating && phase !== 'idle' ? weatherSim : weatherNormal;
+  const sim = isSimulating && phase !== 'idle';
+  const weather = sim ? weatherSim : weatherNormal;
 
   return (
     <div style={{
-      width: 220,
-      minWidth: 220,
-      height: '100%',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      padding: '12px 0',
-      gap: 8,
+      width: 210, minWidth: 210, height: '100%',
+      display: 'flex', flexDirection: 'column',
+      alignItems: 'center', justifyContent: 'center',
+      padding: '16px 0', gap: 10,
     }}>
-      {/* Label */}
-      <div style={{
-        fontFamily: "'JetBrains Mono', monospace",
-        fontSize: 9,
-        color: '#3d5a7a',
-        letterSpacing: '0.15em',
-        textTransform: 'uppercase',
-        marginBottom: 4,
-      }}>
-        Vatandaş Bildirimleri
-      </div>
+      <div className="label" style={{ marginBottom: 2 }}>Vatandaş Bildirimleri</div>
 
       {/* Phone frame */}
       <div style={{
-        width: 196,
-        height: 380,
-        borderRadius: 32,
-        border: '3px solid #1e3a5f',
-        background: 'linear-gradient(180deg, #080d1a 0%, #050912 100%)',
+        width: 180, height: 360,
+        borderRadius: 28,
+        border: '2.5px solid rgba(255,255,255,0.1)',
+        background: '#0d1929',
         boxShadow: `
-          0 0 0 1px #0a1628,
-          0 20px 60px rgba(0,0,0,0.8),
-          inset 0 0 20px rgba(0,212,255,0.03),
-          ${isSimulating && phase !== 'idle' ? '0 0 30px rgba(255,59,59,0.2)' : '0 0 15px rgba(0,212,255,0.08)'}
+          0 0 0 1px rgba(0,0,0,0.5),
+          0 24px 48px rgba(0,0,0,0.6),
+          ${sim ? 'inset 0 0 0 1px rgba(224,82,82,0.1)' : 'inset 0 0 0 1px rgba(255,255,255,0.02)'}
         `,
-        position: 'relative',
-        overflow: 'hidden',
+        position: 'relative', overflow: 'hidden',
         transition: 'box-shadow 0.5s ease',
       }}>
         {/* Side buttons */}
-        <div style={{
-          position: 'absolute', right: -5, top: 100,
-          width: 4, height: 50, background: '#1e3a5f', borderRadius: '0 2px 2px 0',
-        }} />
-        <div style={{
-          position: 'absolute', left: -5, top: 90,
-          width: 4, height: 35, background: '#1e3a5f', borderRadius: '2px 0 0 2px',
-        }} />
-        <div style={{
-          position: 'absolute', left: -5, top: 135,
-          width: 4, height: 35, background: '#1e3a5f', borderRadius: '2px 0 0 2px',
-        }} />
+        <div style={{ position: 'absolute', right: -3, top: 90, width: 3, height: 44, background: 'rgba(255,255,255,0.08)', borderRadius: '0 2px 2px 0' }} />
+        <div style={{ position: 'absolute', left: -3, top: 80, width: 3, height: 30, background: 'rgba(255,255,255,0.08)', borderRadius: '2px 0 0 2px' }} />
+        <div style={{ position: 'absolute', left: -3, top: 118, width: 3, height: 30, background: 'rgba(255,255,255,0.08)', borderRadius: '2px 0 0 2px' }} />
 
         {/* Notch */}
         <div style={{
-          position: 'absolute', top: 10, left: '50%', transform: 'translateX(-50%)',
-          width: 80, height: 20, background: '#050912',
-          borderRadius: '0 0 14px 14px', zIndex: 10,
+          position: 'absolute', top: 8, left: '50%', transform: 'translateX(-50%)',
+          width: 72, height: 18, background: '#0a1220',
+          borderRadius: '0 0 12px 12px', zIndex: 10,
           display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
         }}>
-          <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#0a1628', border: '1px solid #1e3a5f' }} />
-          <div style={{ width: 36, height: 5, borderRadius: 3, background: '#0a1628', border: '1px solid #1e3a5f' }} />
+          <div style={{ width: 7, height: 7, borderRadius: '50%', background: '#0d1929', border: '1px solid rgba(255,255,255,0.08)' }} />
+          <div style={{ width: 32, height: 4, borderRadius: 2, background: '#0d1929', border: '1px solid rgba(255,255,255,0.08)' }} />
         </div>
 
-        {/* Screen content */}
+        {/* Screen */}
         <div style={{
           position: 'absolute', inset: 0,
-          padding: '38px 10px 10px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 4,
+          padding: '34px 9px 12px',
+          display: 'flex', flexDirection: 'column', gap: 4,
           overflowY: 'hidden',
         }}>
           {/* Status bar */}
           <div style={{
-            display: 'flex', justifyContent: 'space-between',
-            fontSize: 9, color: '#3d5a7a',
-            fontFamily: "'JetBrains Mono', monospace",
-            marginBottom: 4, padding: '0 4px',
+            display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+            padding: '0 3px', marginBottom: 3,
+            fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--c-text3)',
           }}>
-            <span>08:3{Math.floor(visibleNotifications.length / 2)}</span>
-            <span style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
-              <span>●●●●</span>
-              <span>WiFi</span>
-              <span>🔋</span>
-            </span>
+            <span>08:3{Math.min(Math.floor(visibleNotifications.length / 2), 9)}</span>
+            <span>●●●● 🔋</span>
           </div>
 
-          {/* Weather mini widget */}
+          {/* Weather mini */}
           <div style={{
-            background: 'rgba(10,15,30,0.8)',
-            border: `1px solid ${isSimulating && phase !== 'idle' ? 'rgba(255,59,59,0.3)' : 'rgba(30,58,95,0.5)'}`,
-            borderRadius: 10,
-            padding: '7px 10px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            marginBottom: 4,
-            transition: 'border-color 0.5s ease',
+            background: 'rgba(255,255,255,0.03)',
+            border: `1px solid ${sim ? 'rgba(224,82,82,0.2)' : 'rgba(255,255,255,0.07)'}`,
+            borderRadius: 8, padding: '6px 9px',
+            display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+            marginBottom: 2, transition: 'border-color 0.5s',
           }}>
             <div>
-              <div style={{ fontSize: 18, fontWeight: 700, color: isSimulating && phase !== 'idle' ? '#ff8888' : '#c8d8f0', fontFamily: "'Exo 2', sans-serif" }}>
+              <div style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 20, fontWeight: 700,
+                color: sim ? '#e8a0a0' : 'var(--c-white)',
+                lineHeight: 1,
+              }}>
                 {weather.temp}°
               </div>
-              <div style={{ fontSize: 8, color: '#6b8aad', fontFamily: "'JetBrains Mono', monospace" }}>
+              <div style={{
+                fontFamily: 'var(--font-body)',
+                fontSize: 8, color: 'var(--c-text2)', marginTop: 2,
+              }}>
                 {weather.forecast}
               </div>
             </div>
             <div style={{ textAlign: 'right' }}>
               <div style={{
-                fontSize: 9, fontFamily: "'JetBrains Mono', monospace",
-                color: weather.risk === 'KRİTİK' ? '#ff3b3b' : '#00ff88',
-                fontWeight: 700,
-                animation: weather.risk === 'KRİTİK' ? 'pulse-anim 0.8s infinite' : 'none',
+                fontFamily: 'var(--font-body)',
+                fontSize: 9, fontWeight: 700,
+                color: sim ? 'var(--c-danger)' : 'var(--c-success)',
+                letterSpacing: '0.05em',
+                animation: sim ? 'pulse-anim 1.2s infinite' : 'none',
               }}>
                 {weather.risk}
               </div>
-              <div style={{ fontSize: 8, color: '#3d5a7a', fontFamily: "'JetBrains Mono', monospace" }}>
-                {weather.rainfall}mm · {weather.humidity}% nem
+              <div style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: 8, color: 'var(--c-text3)',
+              }}>
+                {weather.rainfall}mm · %{weather.humidity}
               </div>
             </div>
           </div>
@@ -143,23 +118,16 @@ export default function PhoneMockup() {
               flex: 1, display: 'flex', flexDirection: 'column',
               alignItems: 'center', justifyContent: 'center', gap: 8,
             }}>
-              <div style={{ fontSize: 28, opacity: 0.3 }}>🔕</div>
-              <div style={{
-                fontSize: 9, color: '#3d5a7a',
-                fontFamily: "'JetBrains Mono', monospace",
-                textAlign: 'center',
-              }}>
+              <div style={{ fontSize: 24, opacity: 0.2 }}>🔕</div>
+              <div style={{ fontFamily: 'var(--font-body)', fontSize: 9, color: 'var(--c-text3)', textAlign: 'center' }}>
                 Bildirim yok
               </div>
             </div>
           )}
 
           {/* Notifications */}
-          <div style={{
-            display: 'flex', flexDirection: 'column', gap: 4,
-            overflowY: 'hidden', flex: 1,
-          }}>
-            {visibleNotifications.slice(0, 5).map((n) => {
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 4, flex: 1, overflowY: 'hidden' }}>
+            {visibleNotifications.slice(0, 5).map(n => {
               const cfg = typeConfig[n.type];
               return (
                 <div
@@ -168,32 +136,27 @@ export default function PhoneMockup() {
                   style={{
                     background: cfg.bg,
                     border: `1px solid ${cfg.border}`,
-                    borderRadius: 8,
+                    borderRadius: 7,
                     padding: '6px 8px',
                     flexShrink: 0,
                   }}
                 >
-                  <div style={{
-                    display: 'flex', justifyContent: 'space-between',
-                    alignItems: 'center', marginBottom: 3,
-                  }}>
-                    <span style={{
-                      fontSize: 8, fontFamily: "'JetBrains Mono', monospace",
-                      color: cfg.dot, fontWeight: 700,
-                    }}>
-                      {cfg.label}
-                    </span>
-                    <span style={{ fontSize: 8, color: '#3d5a7a', fontFamily: "'JetBrains Mono', monospace" }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 3 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                      <span style={{ width: 5, height: 5, borderRadius: '50%', background: cfg.dot, flexShrink: 0 }} />
+                      <span style={{ fontFamily: 'var(--font-body)', fontSize: 8, fontWeight: 600, color: cfg.dot }}>
+                        {n.from}
+                      </span>
+                    </div>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--c-text3)' }}>
                       {n.time}
                     </span>
                   </div>
                   <div style={{
-                    fontSize: 9, fontFamily: "'Exo 2', sans-serif",
-                    color: '#c8d8f0', fontWeight: 500, lineHeight: 1.3,
+                    fontFamily: 'var(--font-body)',
+                    fontSize: 9, color: 'var(--c-text)',
+                    lineHeight: 1.35,
                   }}>
-                    <span style={{ color: cfg.dot, fontSize: 8, display: 'block', marginBottom: 1 }}>
-                      {n.from}
-                    </span>
                     {n.message}
                   </div>
                 </div>
@@ -204,33 +167,19 @@ export default function PhoneMockup() {
 
         {/* Home indicator */}
         <div style={{
-          position: 'absolute', bottom: 8, left: '50%', transform: 'translateX(-50%)',
-          width: 50, height: 4, background: '#1e3a5f', borderRadius: 2,
+          position: 'absolute', bottom: 7, left: '50%', transform: 'translateX(-50%)',
+          width: 44, height: 3, background: 'rgba(255,255,255,0.15)', borderRadius: 2,
         }} />
-
-        {/* Alert flash overlay */}
-        {isSimulating && phase === 'notify1' && (
-          <div style={{
-            position: 'absolute', inset: 0, borderRadius: 30,
-            background: 'rgba(255,59,59,0.08)',
-            animation: 'pulse-anim 0.5s ease',
-            pointerEvents: 'none',
-          }} />
-        )}
       </div>
 
-      {/* Notification count badge */}
+      {/* Badge */}
       {visibleNotifications.length > 0 && (
         <div style={{
-          fontFamily: "'JetBrains Mono', monospace",
-          fontSize: 9, color: '#ff3b3b',
-          display: 'flex', alignItems: 'center', gap: 4,
-          animation: 'pulse-anim 1s infinite',
+          display: 'flex', alignItems: 'center', gap: 6,
+          fontFamily: 'var(--font-body)', fontSize: 10,
+          color: 'var(--c-danger)', animation: 'pulse-anim 1.5s infinite',
         }}>
-          <span style={{
-            width: 6, height: 6, borderRadius: '50%',
-            background: '#ff3b3b', boxShadow: '0 0 6px #ff3b3b',
-          }} />
+          <span style={{ width: 5, height: 5, borderRadius: '50%', background: 'var(--c-danger)' }} />
           {visibleNotifications.length} yeni bildirim
         </div>
       )}

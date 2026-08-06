@@ -2,60 +2,64 @@ import { useSimStore } from '../store/simulationStore';
 import { actionItems, summaryReport } from '../data/mockData';
 
 const priorityConfig = {
-  acil:    { color: '#ff3b3b', bg: 'rgba(255,59,59,0.08)',  border: 'rgba(255,59,59,0.4)',  label: 'ACİL'    },
-  yüksek: { color: '#ffaa00', bg: 'rgba(255,170,0,0.06)', border: 'rgba(255,170,0,0.3)',  label: 'YÜKSEK'  },
-  orta:   { color: '#00d4ff', bg: 'rgba(0,212,255,0.04)', border: 'rgba(0,212,255,0.25)', label: 'ORTA'    },
+  acil:    { color: '#e05252', bg: 'rgba(224,82,82,0.06)',  border: 'rgba(224,82,82,0.25)',   label: 'Acil'    },
+  yüksek: { color: '#d4862a', bg: 'rgba(212,134,42,0.06)', border: 'rgba(212,134,42,0.25)',  label: 'Yüksek'  },
+  orta:   { color: '#c9a05c', bg: 'rgba(201,160,92,0.05)', border: 'rgba(201,160,92,0.2)',   label: 'Orta'    },
 };
+
+function SectionHeader({ title, subtitle }: { title: string; subtitle?: string }) {
+  return (
+    <div style={{ marginBottom: 16 }}>
+      <h2 style={{
+        fontFamily: 'var(--font-display)',
+        fontSize: 20, fontWeight: 700, color: 'var(--c-white)', lineHeight: 1.2, marginBottom: 4,
+      }}>
+        {title}
+      </h2>
+      {subtitle && (
+        <p style={{ fontFamily: 'var(--font-body)', fontSize: 11, color: 'var(--c-text3)' }}>
+          {subtitle}
+        </p>
+      )}
+      <div className="divider-gold" style={{ marginTop: 12 }} />
+    </div>
+  );
+}
 
 export default function ActionPanel() {
   const { highlightedActions, showSummary, selectedAnalysis } = useSimStore();
-
-  const isAksiyon = selectedAnalysis === 'aksiyon';
   const isOzet = selectedAnalysis === 'ozet';
 
-  if (isOzet || (showSummary && !isAksiyon)) {
+  if (isOzet || (showSummary && selectedAnalysis !== 'aksiyon')) {
     return <SummaryView />;
   }
 
-  if (!isAksiyon) return null;
-
   return (
-    <div style={{ height: '100%', overflowY: 'auto', paddingBottom: 12 }}>
-      {/* Header */}
-      <div style={{ marginBottom: 14 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-          <span style={{ fontSize: 18 }}>⚡</span>
-          <span style={{
-            fontFamily: "'Orbitron', monospace",
-            fontSize: 11, fontWeight: 700,
-            color: '#00d4ff', letterSpacing: '0.1em',
-          }}>
-            YAPAY ZEKA ÖNERİLEN AKSİYON PLANI
-          </span>
-        </div>
-        <div style={{ height: 1, background: 'linear-gradient(90deg, rgba(0,212,255,0.3), transparent)', marginTop: 8 }} />
-      </div>
+    <div style={{ height: '100%', overflowY: 'auto' }}>
+      <SectionHeader title="Önerilen Aksiyon Planı" subtitle="Yapay Zeka destekli karar önerileri" />
 
       {/* KZM label */}
       <div style={{
-        background: 'rgba(0,132,255,0.06)',
-        border: '1px solid rgba(0,132,255,0.2)',
-        borderRadius: 6, padding: '8px 12px',
-        fontFamily: "'JetBrains Mono', monospace",
-        fontSize: 9, color: '#6b8aad',
-        marginBottom: 12,
-        display: 'flex', alignItems: 'center', gap: 6,
+        display: 'flex', alignItems: 'center', gap: 8,
+        padding: '8px 12px',
+        background: 'rgba(201,160,92,0.05)',
+        border: '1px solid rgba(201,160,92,0.15)',
+        borderRadius: 5, marginBottom: 14,
       }}>
         <span style={{
           width: 6, height: 6, borderRadius: '50%',
-          background: '#00d4ff', boxShadow: '0 0 6px #00d4ff',
-          animation: 'pulse-anim 1.5s infinite',
+          background: 'var(--c-gold)', animation: 'pulse-anim 1.8s infinite',
         }} />
-        KENT ZEKA MERKEZİ — YAPAY ZEKA ÇALIŞIYOR
+        <span style={{
+          fontFamily: 'var(--font-body)', fontSize: 10, fontWeight: 500,
+          color: 'var(--c-gold)', letterSpacing: '0.05em',
+        }}>
+          Kent Zeka Merkezi — Yapay Zeka çalışıyor
+        </span>
       </div>
 
       {/* Action items */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
         {actionItems.map(item => {
           const isHighlighted = highlightedActions.includes(item.id);
           const cfg = priorityConfig[item.oncelik];
@@ -65,91 +69,80 @@ export default function ActionPanel() {
               key={item.id}
               className={isHighlighted ? 'highlight-anim' : ''}
               style={{
-                background: isHighlighted ? cfg.bg : 'rgba(10,15,30,0.6)',
-                border: `1px solid ${isHighlighted ? cfg.border : 'rgba(30,58,95,0.4)'}`,
-                borderRadius: 8,
-                padding: '10px 12px',
-                display: 'flex',
-                gap: 10,
-                alignItems: 'flex-start',
+                background: isHighlighted ? cfg.bg : 'var(--c-surface)',
+                border: `1px solid ${isHighlighted ? cfg.border : 'rgba(255,255,255,0.06)'}`,
+                borderRadius: 6, padding: '10px 14px',
+                display: 'flex', gap: 12, alignItems: 'flex-start',
                 transition: 'background 0.4s ease, border-color 0.4s ease',
               }}
             >
               <span style={{ fontSize: 18, flexShrink: 0, marginTop: 1 }}>{item.icon}</span>
               <div style={{ flex: 1 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 3 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 3 }}>
                   <span style={{
-                    fontFamily: "'Orbitron', monospace",
-                    fontSize: 9, fontWeight: 700,
-                    color: isHighlighted ? cfg.color : '#3d5a7a',
-                    letterSpacing: '0.1em',
+                    fontFamily: 'var(--font-body)', fontSize: 11, fontWeight: 600,
+                    color: isHighlighted ? cfg.color : 'var(--c-text2)',
                   }}>
                     {item.birim}
                   </span>
                   <span style={{
-                    padding: '1px 6px',
-                    borderRadius: 10,
-                    fontSize: 8,
-                    fontFamily: "'JetBrains Mono', monospace",
-                    background: isHighlighted ? `${cfg.color}22` : 'rgba(30,58,95,0.3)',
-                    color: isHighlighted ? cfg.color : '#3d5a7a',
-                    border: `1px solid ${isHighlighted ? `${cfg.color}66` : '#1e3a5f'}`,
+                    padding: '1px 7px', borderRadius: 20, fontSize: 8,
+                    fontFamily: 'var(--font-body)', fontWeight: 600,
+                    letterSpacing: '0.08em',
+                    background: isHighlighted ? `${cfg.color}18` : 'rgba(255,255,255,0.04)',
+                    color: isHighlighted ? cfg.color : 'var(--c-text3)',
+                    border: `1px solid ${isHighlighted ? `${cfg.color}44` : 'rgba(255,255,255,0.07)'}`,
                   }}>
                     {cfg.label}
                   </span>
                   {isHighlighted && (
                     <span style={{
                       marginLeft: 'auto',
-                      fontSize: 9, color: '#00ff88',
-                      fontFamily: "'JetBrains Mono', monospace",
-                      animation: 'fadeUp 0.3s ease',
+                      fontFamily: 'var(--font-body)', fontSize: 10,
+                      color: 'var(--c-success)',
+                      animation: 'fadeIn 0.3s ease',
                     }}>
                       ✓ Onaylandı
                     </span>
                   )}
                 </div>
-                <div style={{
-                  fontFamily: "'Exo 2', sans-serif",
-                  fontSize: 11.5,
-                  color: isHighlighted ? '#c8d8f0' : '#6b8aad',
+                <p style={{
+                  fontFamily: 'var(--font-body)', fontSize: 12,
+                  color: isHighlighted ? 'var(--c-text)' : 'var(--c-text2)',
                   lineHeight: 1.4,
                   transition: 'color 0.4s ease',
                 }}>
                   {item.aksiyon}
-                </div>
+                </p>
               </div>
             </div>
           );
         })}
       </div>
 
-      {/* Mini summary teaser */}
+      {/* Summary teaser */}
       {showSummary && (
         <div
           className="fade-up"
-          style={{
-            marginTop: 16,
-            background: 'rgba(0,255,136,0.06)',
-            border: '1px solid rgba(0,255,136,0.3)',
-            borderRadius: 8, padding: '12px 14px',
-            cursor: 'pointer',
-          }}
           onClick={() => useSimStore.getState().setSelectedAnalysis('ozet')}
+          style={{
+            marginTop: 14,
+            background: 'rgba(76,175,130,0.05)',
+            border: '1px solid rgba(76,175,130,0.2)',
+            borderRadius: 6, padding: '12px 14px',
+            cursor: 'pointer',
+            transition: 'background 0.18s',
+          }}
+          onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = 'rgba(76,175,130,0.09)'}
+          onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = 'rgba(76,175,130,0.05)'}
         >
-          <div style={{
-            fontFamily: "'Orbitron', monospace",
-            fontSize: 10, color: '#00ff88',
-            letterSpacing: '0.1em', marginBottom: 4,
-          }}>
-            📊 ÖZET RAPOR HAZIR
+          <div className="label" style={{ color: 'var(--c-success)', marginBottom: 5 }}>
+            Özet Rapor Hazır
           </div>
-          <div style={{
-            fontFamily: "'Exo 2', sans-serif",
-            fontSize: 11, color: '#88ffcc',
-          }}>
-            Müdahale ile <strong>88 milyon TL</strong> ekonomik kayıp önlenecektir.
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: 12.5, color: 'var(--c-text)', lineHeight: 1.5 }}>
+            Müdahale ile <strong style={{ color: 'var(--c-gold)' }}>88 milyon TL</strong> ekonomik kayıp önlenecektir.
             Raporu görüntülemek için tıklayın →
-          </div>
+          </p>
         </div>
       )}
     </div>
@@ -160,50 +153,32 @@ function SummaryView() {
   const { showSummary } = useSimStore();
 
   const gains = [
-    { label: 'Ekonomik Kazanım',    value: summaryReport.ekonomikKazanim, icon: '💰', color: '#00ff88' },
-    { label: 'Trafik Azalması',     value: summaryReport.trafikAzalma,    icon: '🚦', color: '#00d4ff' },
-    { label: 'Baskın Riski Azalma', value: summaryReport.baskinRiskAzalma, icon: '💧', color: '#0084ff' },
-    { label: 'Müdahale Hızlanma',   value: summaryReport.mudahaleSuresiAzalma, icon: '⚡', color: '#ffaa00' },
+    { label: 'Ekonomik Kazanım',    value: summaryReport.ekonomikKazanim, icon: '💰', color: 'var(--c-success)' },
+    { label: 'Trafik Azalması',     value: summaryReport.trafikAzalma,    icon: '🚦', color: 'var(--c-info)'    },
+    { label: 'Baskın Riski Azalma', value: summaryReport.baskinRiskAzalma, icon: '💧', color: 'var(--c-teal)'   },
+    { label: 'Müdahale Hızlanma',   value: summaryReport.mudahaleSuresiAzalma, icon: '⚡', color: 'var(--c-gold)' },
   ];
 
   return (
-    <div style={{ height: '100%', overflowY: 'auto', paddingBottom: 12 }}>
-      {/* Header */}
-      <div style={{ marginBottom: 14 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-          <span style={{ fontSize: 18 }}>📊</span>
-          <span style={{
-            fontFamily: "'Orbitron', monospace",
-            fontSize: 11, fontWeight: 700,
-            color: '#00d4ff', letterSpacing: '0.1em',
-          }}>
-            YÖNETİCİ ÖZET RAPORU
-          </span>
-        </div>
-        <div style={{ height: 1, background: 'linear-gradient(90deg, rgba(0,212,255,0.3), transparent)', marginTop: 8 }} />
-      </div>
+    <div style={{ height: '100%', overflowY: 'auto' }}>
+      <SectionHeader title="Yönetici Özet Raporu" subtitle="Simülasyon sonuçları ve kazanımlar" />
 
       {/* Presidential brief */}
       <div style={{
-        background: 'rgba(0,212,255,0.05)',
-        border: '1px solid rgba(0,212,255,0.25)',
-        borderRadius: 8, padding: '12px 14px',
-        marginBottom: 14,
-        fontFamily: "'Exo 2', sans-serif",
-        fontSize: 12, color: '#c8d8f0',
-        lineHeight: 1.7,
+        background: 'var(--c-surface)',
+        border: '1px solid rgba(255,255,255,0.07)',
+        borderRadius: 6, padding: '14px 16px',
+        marginBottom: 16,
       }}>
-        <span style={{
-          fontFamily: "'JetBrains Mono', monospace",
-          fontSize: 9, color: '#00d4ff',
-          display: 'block', marginBottom: 6, letterSpacing: '0.1em',
+        <div className="label" style={{ marginBottom: 8, color: 'var(--c-gold)' }}>Başkana Sunum</div>
+        <p style={{
+          fontFamily: 'var(--font-body)', fontSize: 13, color: 'var(--c-text)', lineHeight: 1.7,
         }}>
-          BAŞKANA SUNUM
-        </span>
-        "Sayın Başkan, önerilen aksiyonlar uygulanırsa yaklaşık{' '}
-        <strong style={{ color: '#00ff88' }}>{summaryReport.toplamKorunan}</strong> ekonomik kayıp ve{' '}
-        <strong style={{ color: '#ffaa00' }}>{summaryReport.etkilenenVatandas} vatandaşın</strong> günlük yaşamının
-        olumsuz etkilenmesi önlenecektir."
+          "Sayın Başkan, önerilen aksiyonlar uygulanırsa yaklaşık{' '}
+          <strong style={{ color: 'var(--c-gold)' }}>{summaryReport.toplamKorunan}</strong> ekonomik kayıp ve{' '}
+          <strong style={{ color: 'var(--c-warn)' }}>{summaryReport.etkilenenVatandas} vatandaşın</strong>{' '}
+          günlük yaşamının olumsuz etkilenmesi önlenecektir."
+        </p>
       </div>
 
       {/* Gain cards */}
@@ -213,58 +188,44 @@ function SummaryView() {
             key={g.label}
             className="fade-up"
             style={{
-              animationDelay: `${i * 0.1}s`,
-              background: 'rgba(10,15,30,0.8)',
-              border: `1px solid ${g.color}44`,
-              borderRadius: 8, padding: '10px 12px',
+              animationDelay: `${i * 0.08}s`,
+              background: 'var(--c-surface)',
+              border: '1px solid rgba(255,255,255,0.07)',
+              borderRadius: 6, padding: '12px 14px',
             }}
           >
-            <div style={{ fontSize: 20, marginBottom: 4 }}>{g.icon}</div>
+            <div style={{ fontSize: 18, marginBottom: 6 }}>{g.icon}</div>
             <div style={{
-              fontFamily: "'Orbitron', monospace",
-              fontSize: 16, fontWeight: 700,
-              color: g.color,
-              textShadow: `0 0 10px ${g.color}88`,
-              marginBottom: 2,
+              fontFamily: 'var(--font-display)',
+              fontSize: 22, fontWeight: 700,
+              color: g.color, lineHeight: 1,
+              marginBottom: 4,
             }}>
               {g.value}
             </div>
-            <div style={{
-              fontFamily: "'JetBrains Mono', monospace",
-              fontSize: 8, color: '#6b8aad',
-              letterSpacing: '0.05em',
-            }}>
-              {g.label}
-            </div>
+            <div className="label">{g.label}</div>
           </div>
         ))}
       </div>
 
-      {!showSummary && (
+      {showSummary ? (
         <div style={{
-          fontFamily: "'JetBrains Mono', monospace",
-          fontSize: 9, color: '#3d5a7a',
-          textAlign: 'center', padding: '12px',
-          border: '1px solid rgba(30,58,95,0.3)',
-          borderRadius: 6,
+          background: 'rgba(76,175,130,0.05)',
+          border: '1px solid rgba(76,175,130,0.2)',
+          borderRadius: 5, padding: '10px 14px',
+          fontFamily: 'var(--font-body)', fontSize: 11,
+          color: 'var(--c-success)', textAlign: 'center',
+        }}>
+          ✓ Tüm birimler koordineli müdahale başlattı
+        </div>
+      ) : (
+        <div style={{
+          fontFamily: 'var(--font-body)', fontSize: 10,
+          color: 'var(--c-text3)', textAlign: 'center',
+          padding: '10px', border: '1px solid rgba(255,255,255,0.05)',
+          borderRadius: 5,
         }}>
           Simülasyon tamamlandığında rapor güncellenir.
-        </div>
-      )}
-
-      {showSummary && (
-        <div
-          className="fade-up"
-          style={{
-            background: 'rgba(0,255,136,0.04)',
-            border: '1px solid rgba(0,255,136,0.2)',
-            borderRadius: 6, padding: '8px 12px',
-            fontFamily: "'JetBrains Mono', monospace",
-            fontSize: 9, color: '#00ff88',
-            textAlign: 'center',
-          }}
-        >
-          ✓ Tüm birimler koordineli müdahale başlattı
         </div>
       )}
     </div>

@@ -1,261 +1,368 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-const TITLE = "BURSA KENT ZEKA MERKEZİ";
-const SUBTITLE = "Akıllı Şehir Karar Destek Sistemi";
+const menuItems = [
+  { n: '00', label: 'Açılış' },
+  { n: '01', label: 'Akıllı Şehir Yaklaşımımız' },
+  { n: '02', label: 'Akıllı Şehircilik Vizyonu' },
+  { n: '03', label: 'Bursa Veri Mimarisi' },
+  { n: '04', label: 'Katman Mimarisi' },
+  { n: '05', label: 'Akıllı Şehir Referans Mimarisi' },
+  { n: '06', label: 'Sunum Katmanı' },
+  { n: '07', label: 'Talepler' },
+  { n: '08', label: 'Tahmini Proje Bütçesi' },
+];
 
 export default function IntroPage() {
   const navigate = useNavigate();
-  const [visibleCount, setVisibleCount] = useState(0);
-  const [showSubtitle, setShowSubtitle] = useState(false);
-  const [showButton, setShowButton] = useState(false);
-  const [showLayers, setShowLayers] = useState(false);
+  const [visible, setVisible] = useState(false);
   const [exiting, setExiting] = useState(false);
 
   useEffect(() => {
-    let i = 0;
-    const t = setInterval(() => {
-      i++;
-      setVisibleCount(i);
-      if (i >= TITLE.length) clearInterval(t);
-    }, 55);
-
-    const t2 = setTimeout(() => setShowSubtitle(true), TITLE.length * 55 + 200);
-    const t3 = setTimeout(() => setShowLayers(true), TITLE.length * 55 + 600);
-    const t4 = setTimeout(() => setShowButton(true), TITLE.length * 55 + 1000);
-
-    return () => { clearInterval(t); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4); };
+    const t = setTimeout(() => setVisible(true), 100);
+    return () => clearTimeout(t);
   }, []);
 
   function handleEnter() {
     setExiting(true);
-    setTimeout(() => navigate('/dashboard'), 700);
+    setTimeout(() => navigate('/dashboard'), 600);
   }
 
-  const layers = [
-    { n: 1, name: "Veri Toplama",          ready: true  },
-    { n: 2, name: "Veri Entegrasyon",      ready: true  },
-    { n: 3, name: "Büyük Veri Platformu",  ready: false },
-    { n: 4, name: "Yapay Zeka & Analitik", ready: false },
-    { n: 5, name: "Sunum Katmanı",         ready: false },
-  ];
-
   return (
-    <div
-      style={{
-        width: '100vw', height: '100vh',
-        background: '#030712',
-        display: 'flex', flexDirection: 'column',
-        alignItems: 'center', justifyContent: 'center',
-        overflow: 'hidden', position: 'relative',
-        transition: 'opacity 0.7s ease',
-        opacity: exiting ? 0 : 1,
-      }}
-    >
-      {/* Grid background */}
+    <div style={{
+      width: '100vw', height: '100vh',
+      background: '#08111f',
+      display: 'flex',
+      overflow: 'hidden',
+      opacity: exiting ? 0 : 1,
+      transition: 'opacity 0.6s ease',
+    }}>
+      {/* ── Left sidebar ─────────────────────────── */}
       <div style={{
-        position: 'absolute', inset: 0,
-        backgroundImage: `
-          linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px)
-        `,
-        backgroundSize: '60px 60px',
-        maskImage: 'radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%)',
-      }} />
-
-      {/* Radial glow center */}
-      <div style={{
-        position: 'absolute', top: '50%', left: '50%',
-        transform: 'translate(-50%, -50%)',
-        width: 600, height: 600,
-        borderRadius: '50%',
-        background: 'radial-gradient(ellipse, rgba(0,132,255,0.12) 0%, transparent 70%)',
-        pointerEvents: 'none',
-      }} />
-
-      {/* Bursa silhouette SVG */}
-      <div style={{
-        position: 'absolute', bottom: 0, left: '50%', transform: 'translateX(-50%)',
-        opacity: 0.06,
-        pointerEvents: 'none',
+        width: 220,
+        minWidth: 220,
+        background: '#0c1828',
+        borderRight: '1px solid rgba(255,255,255,0.07)',
+        display: 'flex',
+        flexDirection: 'column',
+        padding: '24px 0',
+        opacity: visible ? 1 : 0,
+        transition: 'opacity 0.8s ease',
       }}>
-        <svg width="1200" height="220" viewBox="0 0 1200 220" fill="none">
-          <path d="M0,220 L0,160 C50,155 80,140 120,148 C160,156 180,130 220,125
-            C260,120 280,135 320,128 C360,121 380,100 420,95 C460,90 490,105 530,98
-            C570,91 590,70 640,65 C690,60 710,80 760,88 C810,96 840,75 880,78
-            C920,81 940,95 980,100 C1020,105 1050,90 1100,95 C1130,98 1160,110 1200,115
-            L1200,220 Z" fill="#00d4ff" />
-          <path d="M0,220 L0,175 C40,170 70,158 110,162 C150,166 175,145 215,140
-            C255,135 275,150 315,143 C355,136 375,115 415,110 C455,105 485,120 525,113
-            C565,106 585,85 635,80 C685,75 705,95 755,103 C805,111 835,90 875,93
-            C915,96 935,110 975,115 C1015,120 1045,105 1095,110 C1125,113 1160,125 1200,130
-            L1200,220 Z" fill="#0084ff" opacity="0.5" />
-          {/* Uludağ peak */}
-          <path d="M580,30 L620,90 L640,65 L660,90 L700,30 Z" fill="#00d4ff" opacity="0.4" />
-          {/* Buildings */}
-          {[80,140,200,270,350,430,510,590,670,750,830,910,990,1060,1120].map((x,i)=>(
-            <rect key={i} x={x} y={170 - (i%4)*12 - 5} width={8 + (i%3)*4} height={20 + (i%4)*12} fill="#00d4ff" opacity="0.3" />
-          ))}
-        </svg>
-      </div>
-
-      {/* Floating particles */}
-      {Array.from({length: 20}).map((_, i) => (
-        <div key={i} style={{
-          position: 'absolute',
-          left: `${5 + (i * 4.7) % 90}%`,
-          top: `${10 + (i * 6.3) % 80}%`,
-          width: i % 3 === 0 ? 3 : 2,
-          height: i % 3 === 0 ? 3 : 2,
-          borderRadius: '50%',
-          background: i % 2 === 0 ? '#00d4ff' : '#0084ff',
-          opacity: 0.3 + (i % 5) * 0.1,
-          animation: `pulse-anim ${1.5 + (i % 4) * 0.5}s ease-in-out infinite`,
-          animationDelay: `${(i * 0.3) % 2}s`,
-        }} />
-      ))}
-
-      {/* Bursa logo / emblem hint */}
-      <div style={{ marginBottom: 24, position: 'relative' }}>
+        {/* Logo area */}
         <div style={{
-          width: 72, height: 72, borderRadius: '50%',
-          border: '2px solid rgba(0,212,255,0.4)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          background: 'rgba(0,212,255,0.05)',
-          boxShadow: '0 0 20px rgba(0,212,255,0.2)',
-          animation: 'pulse-anim 2s ease-in-out infinite',
+          padding: '0 20px 24px',
+          borderBottom: '1px solid rgba(255,255,255,0.07)',
+          marginBottom: 20,
+          display: 'flex', alignItems: 'center', gap: 12,
         }}>
-          <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
-            <circle cx="19" cy="19" r="14" stroke="#00d4ff" strokeWidth="1.5" opacity="0.6"/>
-            <circle cx="19" cy="19" r="7" stroke="#00d4ff" strokeWidth="1" opacity="0.8"/>
-            <line x1="19" y1="5" x2="19" y2="33" stroke="#00d4ff" strokeWidth="1" opacity="0.5"/>
-            <line x1="5" y1="19" x2="33" y2="19" stroke="#00d4ff" strokeWidth="1" opacity="0.5"/>
-            <circle cx="19" cy="19" r="2.5" fill="#00d4ff"/>
-          </svg>
+          {/* Bursa emblem placeholder */}
+          <div style={{
+            width: 44, height: 44,
+            borderRadius: '50%',
+            border: '2px solid rgba(201,160,92,0.5)',
+            background: 'rgba(201,160,92,0.08)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            flexShrink: 0,
+          }}>
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <circle cx="11" cy="11" r="8" stroke="#c9a05c" strokeWidth="1.2" opacity="0.7"/>
+              <circle cx="11" cy="11" r="4" stroke="#c9a05c" strokeWidth="0.9" opacity="0.9"/>
+              <circle cx="11" cy="11" r="1.8" fill="#c9a05c"/>
+            </svg>
+          </div>
+          <div>
+            <div style={{
+              fontFamily: 'var(--font-body)',
+              fontWeight: 700,
+              fontSize: 11,
+              color: '#f0f4f8',
+              lineHeight: 1.2,
+              letterSpacing: '0.02em',
+            }}>
+              BURSA<br/>BÜYÜKŞEHİR<br/>BELEDİYESİ
+            </div>
+          </div>
+        </div>
+
+        {/* Sunum içeriği */}
+        <div style={{
+          padding: '0 20px',
+          marginBottom: 12,
+        }}>
+          <div className="label" style={{ marginBottom: 10 }}>Sunum İçeriği</div>
+        </div>
+
+        <div style={{ flex: 1, overflowY: 'auto' }}>
+          {menuItems.map((item, i) => (
+            <div
+              key={item.n}
+              onClick={i === 0 ? handleEnter : undefined}
+              style={{
+                display: 'flex', alignItems: 'center', gap: 10,
+                padding: '8px 20px',
+                cursor: i === 0 ? 'pointer' : 'default',
+                borderLeft: i === 0 ? '2px solid var(--c-gold)' : '2px solid transparent',
+                background: i === 0 ? 'rgba(201,160,92,0.06)' : 'transparent',
+                transition: 'all 0.15s ease',
+                opacity: visible ? 1 : 0,
+                animation: visible ? `fadeUp 0.4s ease ${i * 0.04}s both` : 'none',
+              }}
+              onMouseEnter={e => {
+                if (i !== 0) (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.03)';
+              }}
+              onMouseLeave={e => {
+                if (i !== 0) (e.currentTarget as HTMLElement).style.background = 'transparent';
+              }}
+            >
+              <span style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: 10, color: i === 0 ? 'var(--c-gold)' : 'var(--c-text3)',
+                minWidth: 20, flexShrink: 0,
+              }}>
+                {item.n}
+              </span>
+              <span style={{
+                fontFamily: 'var(--font-body)',
+                fontSize: 12,
+                fontWeight: i === 0 ? 500 : 400,
+                color: i === 0 ? 'var(--c-white)' : 'var(--c-text2)',
+                lineHeight: 1.3,
+              }}>
+                {item.label}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* Canlı Demo button */}
+        <div style={{ padding: '16px 20px 8px', borderTop: '1px solid rgba(255,255,255,0.07)', marginTop: 8 }}>
+          <div className="label" style={{ marginBottom: 8, color: 'var(--c-gold)' }}>Canlı Demo</div>
+          <button
+            onClick={handleEnter}
+            style={{
+              width: '100%', padding: '10px 14px',
+              background: 'rgba(201,160,92,0.1)',
+              border: '1px solid rgba(201,160,92,0.35)',
+              borderRadius: 5,
+              display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+              cursor: 'pointer',
+              transition: 'all 0.18s ease',
+            }}
+            onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = 'rgba(201,160,92,0.18)'}
+            onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = 'rgba(201,160,92,0.1)'}
+          >
+            <span style={{
+              fontFamily: 'var(--font-body)',
+              fontSize: 12, fontWeight: 600,
+              color: 'var(--c-gold)',
+            }}>
+              Kent Zeka Platformu
+            </span>
+            <span style={{ color: 'var(--c-gold)', fontSize: 14 }}>→</span>
+          </button>
         </div>
       </div>
 
-      {/* Main title */}
-      <h1 style={{
-        fontFamily: "'Orbitron', monospace",
-        fontSize: 'clamp(22px, 3.5vw, 48px)',
-        fontWeight: 800,
-        letterSpacing: '0.12em',
-        color: '#fff',
-        textShadow: '0 0 20px rgba(0,212,255,0.6), 0 0 60px rgba(0,132,255,0.3)',
-        marginBottom: 16,
-        textAlign: 'center',
-        lineHeight: 1.2,
-      }}>
-        {TITLE.slice(0, visibleCount).split('').map((ch, i) => (
-          <span key={i} style={{
-            display: 'inline-block',
-            animation: 'letterAppear 0.3s ease forwards',
-            color: ch === ' ' ? 'transparent' : undefined,
-          }}>
-            {ch === ' ' ? '\u00A0' : ch}
-          </span>
-        ))}
-        <span style={{ opacity: visibleCount < TITLE.length ? 1 : 0, color: '#00d4ff', animation: 'blink 0.7s infinite' }}>|</span>
-      </h1>
-
-      {/* Subtitle */}
-      <p style={{
-        fontFamily: "'Exo 2', sans-serif",
-        fontSize: 'clamp(13px, 1.4vw, 18px)',
-        color: '#6b8aad',
-        letterSpacing: '0.3em',
-        textTransform: 'uppercase',
-        marginBottom: 40,
-        opacity: showSubtitle ? 1 : 0,
-        transform: showSubtitle ? 'translateY(0)' : 'translateY(10px)',
-        transition: 'opacity 0.6s ease, transform 0.6s ease',
-      }}>
-        {SUBTITLE}
-      </p>
-
-      {/* Layer status badges */}
+      {/* ── Main content ──────────────────────────── */}
       <div style={{
-        display: 'flex', gap: 8, marginBottom: 48,
-        opacity: showLayers ? 1 : 0,
-        transform: showLayers ? 'translateY(0)' : 'translateY(10px)',
-        transition: 'opacity 0.6s ease, transform 0.6s ease',
-        flexWrap: 'wrap', justifyContent: 'center',
+        flex: 1,
+        position: 'relative',
+        display: 'flex',
+        flexDirection: 'column',
+        overflow: 'hidden',
       }}>
-        {layers.map(l => (
-          <div key={l.n} style={{
-            padding: '5px 14px',
-            borderRadius: 20,
-            border: `1px solid ${l.ready ? 'rgba(0,255,136,0.4)' : 'rgba(30,58,95,0.8)'}`,
-            background: l.ready ? 'rgba(0,255,136,0.06)' : 'rgba(10,15,30,0.8)',
-            fontSize: 11,
-            fontFamily: "'JetBrains Mono', monospace",
-            color: l.ready ? '#00ff88' : '#3d5a7a',
-            display: 'flex', alignItems: 'center', gap: 6,
-          }}>
-            <span style={{
-              width: 6, height: 6, borderRadius: '50%',
-              background: l.ready ? '#00ff88' : '#3d5a7a',
-              boxShadow: l.ready ? '0 0 6px #00ff88' : 'none',
-            }} />
-            Katman {l.n}: {l.name}
-          </div>
-        ))}
-      </div>
+        {/* Background: dark city photo effect via gradient */}
+        <div style={{
+          position: 'absolute', inset: 0,
+          background: `
+            linear-gradient(135deg,
+              rgba(8,17,31,0.92) 0%,
+              rgba(8,17,31,0.7) 40%,
+              rgba(12,22,40,0.85) 100%
+            )
+          `,
+          zIndex: 1,
+        }} />
 
-      {/* Enter button */}
-      <button
-        onClick={handleEnter}
-        style={{
-          opacity: showButton ? 1 : 0,
-          transform: showButton ? 'translateY(0) scale(1)' : 'translateY(16px) scale(0.95)',
-          transition: 'opacity 0.6s ease, transform 0.6s ease, background 0.2s, box-shadow 0.2s',
-          padding: '16px 48px',
-          background: 'transparent',
-          border: '1px solid rgba(0,212,255,0.6)',
-          borderRadius: 4,
-          color: '#00d4ff',
-          fontFamily: "'Orbitron', monospace",
-          fontSize: 13,
-          fontWeight: 600,
-          letterSpacing: '0.2em',
-          cursor: 'pointer',
-          textTransform: 'uppercase',
-          boxShadow: '0 0 20px rgba(0,212,255,0.15), inset 0 0 20px rgba(0,212,255,0.05)',
-          position: 'relative',
+        {/* Abstract map lines bg */}
+        <div style={{
+          position: 'absolute', inset: 0, zIndex: 0,
+          background: '#0b1624',
           overflow: 'hidden',
-        }}
-        onMouseEnter={e => {
-          (e.currentTarget as HTMLButtonElement).style.background = 'rgba(0,212,255,0.1)';
-          (e.currentTarget as HTMLButtonElement).style.boxShadow = '0 0 40px rgba(0,212,255,0.35), inset 0 0 30px rgba(0,212,255,0.1)';
-        }}
-        onMouseLeave={e => {
-          (e.currentTarget as HTMLButtonElement).style.background = 'transparent';
-          (e.currentTarget as HTMLButtonElement).style.boxShadow = '0 0 20px rgba(0,212,255,0.15), inset 0 0 20px rgba(0,212,255,0.05)';
-        }}
-      >
-        Uygulamaya Giriş Yap
-      </button>
+        }}>
+          <svg width="100%" height="100%" style={{ opacity: 0.12 }}>
+            <defs>
+              <radialGradient id="rg" cx="65%" cy="45%" r="45%">
+                <stop offset="0%" stopColor="#c9a05c" stopOpacity="0.4"/>
+                <stop offset="100%" stopColor="#08111f" stopOpacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#rg)"/>
+            {/* District boundary lines */}
+            {[
+              "M 60% 20% Q 70% 35% 65% 50% T 75% 70%",
+              "M 50% 15% Q 58% 30% 55% 48% T 62% 65%",
+              "M 70% 25% Q 75% 40% 72% 55% T 80% 72%",
+              "M 40% 30% Q 55% 40% 60% 55% T 55% 75%",
+            ].map((d, i) => (
+              <path key={i} d={d} stroke="#c9a05c" strokeWidth="0.8" fill="none" opacity={0.4 + i * 0.1}/>
+            ))}
+            {/* District dots */}
+            {[
+              [62, 35], [70, 42], [55, 50], [74, 55], [58, 62], [78, 38],
+            ].map(([cx, cy], i) => (
+              <circle key={i} cx={`${cx}%`} cy={`${cy}%`} r="3" fill="#5bbfb5" opacity="0.7"/>
+            ))}
+          </svg>
+        </div>
 
-      {/* Corner decorations */}
-      <div className="corner-tl" style={{ position: 'fixed', top: 24, left: 24, width: 20, height: 20, borderColor: 'rgba(0,212,255,0.3)' }} />
-      <div className="corner-tr" style={{ position: 'fixed', top: 24, right: 24, width: 20, height: 20, borderColor: 'rgba(0,212,255,0.3)' }} />
-      <div className="corner-bl" style={{ position: 'fixed', bottom: 24, left: 24, width: 20, height: 20, borderColor: 'rgba(0,212,255,0.3)' }} />
-      <div className="corner-br" style={{ position: 'fixed', bottom: 24, right: 24, width: 20, height: 20, borderColor: 'rgba(0,212,255,0.3)' }} />
+        {/* Top bar */}
+        <div style={{
+          position: 'relative', zIndex: 2,
+          padding: '20px 48px',
+          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        }}>
+          <div style={{
+            fontFamily: 'var(--font-body)', fontSize: 11,
+            fontWeight: 500, letterSpacing: '0.15em',
+            color: 'rgba(255,255,255,0.5)',
+            textTransform: 'uppercase',
+          }}>
+            Bursa Kent Zeka Merkezi
+          </div>
+          <div style={{
+            fontFamily: 'var(--font-mono)', fontSize: 11,
+            color: 'rgba(255,255,255,0.3)',
+          }}>
+            00 / 08
+          </div>
+        </div>
 
-      {/* Bottom bar */}
-      <div style={{
-        position: 'fixed', bottom: 20, left: '50%', transform: 'translateX(-50%)',
-        display: 'flex', gap: 24, alignItems: 'center',
-        fontFamily: "'JetBrains Mono', monospace",
-        fontSize: 11, color: '#3d5a7a', letterSpacing: '0.1em',
-        opacity: showButton ? 1 : 0, transition: 'opacity 0.6s ease',
-      }}>
-        <span>SİSTEM v2.4.1</span>
-        <span style={{ color: 'rgba(0,212,255,0.2)' }}>|</span>
-        <span>BURSA BELEDİYESİ</span>
-        <span style={{ color: 'rgba(0,212,255,0.2)' }}>|</span>
-        <span>GİZLİLİK: HİZMETE ÖZEL</span>
+        {/* Hero text */}
+        <div style={{
+          position: 'relative', zIndex: 2,
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          padding: '0 48px',
+          opacity: visible ? 1 : 0,
+          transition: 'opacity 0.8s ease 0.2s',
+        }}>
+          <div style={{
+            fontFamily: 'var(--font-body)', fontSize: 11,
+            fontWeight: 600, letterSpacing: '0.15em',
+            color: 'var(--c-gold)',
+            textTransform: 'uppercase',
+            marginBottom: 20,
+          }}>
+            Bursa Kent Zeka Merkezi
+          </div>
+
+          <h1 style={{
+            fontFamily: 'var(--font-display)',
+            fontSize: 'clamp(42px, 6vw, 80px)',
+            fontWeight: 700,
+            color: '#f0f4f8',
+            lineHeight: 1.05,
+            marginBottom: 8,
+          }}>
+            Şehrin verisi.
+          </h1>
+          <h1 style={{
+            fontFamily: 'var(--font-display)',
+            fontStyle: 'italic',
+            fontSize: 'clamp(42px, 6vw, 80px)',
+            fontWeight: 700,
+            color: 'var(--c-gold)',
+            lineHeight: 1.05,
+            marginBottom: 36,
+          }}>
+            Ortak aklı.
+          </h1>
+
+          <p style={{
+            fontFamily: 'var(--font-body)',
+            fontSize: 15,
+            fontStyle: 'italic',
+            color: 'rgba(255,255,255,0.55)',
+            lineHeight: 1.6,
+            maxWidth: 480,
+            marginBottom: 52,
+          }}>
+            "Bursa'yı sadece izleyen değil,<br/>
+            anlayan, öngören ve yöneten bir sistem."
+          </p>
+
+          <button
+            onClick={handleEnter}
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: 12,
+              padding: '14px 28px',
+              background: 'rgba(201,160,92,0.12)',
+              border: '1px solid rgba(201,160,92,0.45)',
+              borderRadius: 5,
+              cursor: 'pointer',
+              width: 'fit-content',
+              transition: 'all 0.2s ease',
+            }}
+            onMouseEnter={e => {
+              (e.currentTarget as HTMLElement).style.background = 'rgba(201,160,92,0.22)';
+              (e.currentTarget as HTMLElement).style.borderColor = 'rgba(201,160,92,0.7)';
+            }}
+            onMouseLeave={e => {
+              (e.currentTarget as HTMLElement).style.background = 'rgba(201,160,92,0.12)';
+              (e.currentTarget as HTMLElement).style.borderColor = 'rgba(201,160,92,0.45)';
+            }}
+          >
+            <span style={{
+              fontFamily: 'var(--font-body)',
+              fontSize: 13, fontWeight: 600,
+              color: 'var(--c-gold)',
+              letterSpacing: '0.05em',
+            }}>
+              Demo'yu Başlat
+            </span>
+            <span style={{ color: 'var(--c-gold)', fontSize: 16 }}>→</span>
+          </button>
+        </div>
+
+        {/* Bottom: next section hint */}
+        <div style={{
+          position: 'relative', zIndex: 2,
+          padding: '20px 48px',
+          display: 'flex', justifyContent: 'flex-end',
+          opacity: visible ? 1 : 0,
+          transition: 'opacity 0.8s ease 0.5s',
+        }}>
+          <div
+            onClick={handleEnter}
+            style={{
+              display: 'flex', alignItems: 'center', gap: 14,
+              cursor: 'pointer',
+              padding: '12px 18px',
+              background: 'rgba(255,255,255,0.04)',
+              border: '1px solid rgba(255,255,255,0.08)',
+              borderRadius: 5,
+              transition: 'all 0.18s ease',
+            }}
+            onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.07)'}
+            onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.04)'}
+          >
+            <div style={{ textAlign: 'right' }}>
+              <div className="label" style={{ color: 'var(--c-gold)', marginBottom: 2 }}>Sıradaki</div>
+              <div style={{
+                fontFamily: 'var(--font-body)',
+                fontSize: 12, fontWeight: 500,
+                color: 'var(--c-white)',
+              }}>
+                Akıllı Şehir Yaklaşımımız
+              </div>
+            </div>
+            <span style={{ color: 'var(--c-text2)', fontSize: 18 }}>→</span>
+          </div>
+        </div>
       </div>
     </div>
   );
